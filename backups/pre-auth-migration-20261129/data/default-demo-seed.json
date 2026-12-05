@@ -1,0 +1,377 @@
+{
+  "exportedAt": "2026-11-29T05:44:26.267Z",
+  "note": "Verified baseline SmartBusStore default demo dataset and DEMO_USERS schema.",
+  "storageKey": "smartbus_phase1_demo_data_v1",
+  "demoUsers": {
+    "student": {
+      "role": "student",
+      "roleLabel": "Student",
+      "loginId": "student01",
+      "password": "student123",
+      "displayName": "Aarav Sharma",
+      "loginPage": "student-login.html",
+      "dashboardPage": "student-dashboard.html"
+    },
+    "driver": {
+      "role": "driver",
+      "roleLabel": "Driver",
+      "loginId": "driver01",
+      "password": "driver123",
+      "displayName": "Rajesh Kumar",
+      "loginPage": "driver-login.html",
+      "dashboardPage": "driver-dashboard.html"
+    },
+    "authority": {
+      "role": "authority",
+      "roleLabel": "Transport Authority",
+      "loginId": "admin01",
+      "password": "admin123",
+      "displayName": "Transport Authority",
+      "loginPage": "authority-login.html",
+      "dashboardPage": "authority-dashboard.html"
+    }
+  },
+  "demoData": {
+    "buses": [
+      {
+        "id": "BUS-101",
+        "regNumber": "KA-01-SB-101",
+        "totalSeats": 40,
+        "routeId": "R-1",
+        "driverId": "DRV-101",
+        "status": "Active",
+        "departureTime": "07:30 AM",
+        "arrivalTime": "08:20 AM",
+        "scheduleStatus": "On Time"
+      },
+      {
+        "id": "BUS-102",
+        "regNumber": "KA-01-SB-102",
+        "totalSeats": 35,
+        "routeId": "R-2",
+        "driverId": "DRV-102",
+        "status": "Active",
+        "departureTime": "07:25 AM",
+        "arrivalTime": "08:25 AM",
+        "scheduleStatus": "On Time"
+      },
+      {
+        "id": "BUS-103",
+        "regNumber": "KA-01-SB-103",
+        "totalSeats": 45,
+        "routeId": "R-3",
+        "driverId": "DRV-103",
+        "status": "Standby",
+        "departureTime": "07:35 AM",
+        "arrivalTime": "08:20 AM",
+        "scheduleStatus": "Not Started"
+      }
+    ],
+    "drivers": [
+      {
+        "id": "DRV-101",
+        "loginId": "driver01",
+        "name": "Rajesh Kumar",
+        "phone": "+91 98765 43210",
+        "licenseNumber": "DL-KA01-2021-8841",
+        "assignedBusId": "BUS-101"
+      },
+      {
+        "id": "DRV-102",
+        "loginId": "driver02",
+        "name": "Suresh Nair",
+        "phone": "+91 98765 43211",
+        "licenseNumber": "DL-KA01-2020-7723",
+        "assignedBusId": "BUS-102"
+      },
+      {
+        "id": "DRV-103",
+        "loginId": "driver03",
+        "name": "Anil Menon",
+        "phone": "+91 98765 43212",
+        "licenseNumber": "DL-KA01-2022-6619",
+        "assignedBusId": "BUS-103"
+      }
+    ],
+    "routes": [
+      {
+        "id": "R-1",
+        "name": "North Campus Express",
+        "stops": [
+          "North Gate Terminal (07:30 AM)",
+          "City Central Plaza (07:45 AM)",
+          "Green Park Junction (08:00 AM)",
+          "College Main Block (08:20 AM)"
+        ],
+        "stopCoords": [
+          {
+            "name": "North Gate Terminal (07:30 AM)",
+            "lat": 13.0098,
+            "lng": 77.5695
+          },
+          {
+            "name": "City Central Plaza (07:45 AM)",
+            "lat": 12.9932,
+            "lng": 77.5812
+          },
+          {
+            "name": "Green Park Junction (08:00 AM)",
+            "lat": 12.9815,
+            "lng": 77.5904
+          },
+          {
+            "name": "College Main Block (08:20 AM)",
+            "lat": 12.9716,
+            "lng": 77.5946
+          }
+        ]
+      },
+      {
+        "id": "R-2",
+        "name": "South City Shuttle",
+        "stops": [
+          "South Railway Circle (07:25 AM)",
+          "Lakeview Avenue (07:45 AM)",
+          "City Central Plaza (08:05 AM)",
+          "College Main Block (08:25 AM)"
+        ],
+        "stopCoords": [
+          {
+            "name": "South Railway Circle (07:25 AM)",
+            "lat": 12.9421,
+            "lng": 77.5752
+          },
+          {
+            "name": "Lakeview Avenue (07:45 AM)",
+            "lat": 12.9568,
+            "lng": 77.5861
+          },
+          {
+            "name": "City Central Plaza (08:05 AM)",
+            "lat": 12.9932,
+            "lng": 77.5812
+          },
+          {
+            "name": "College Main Block (08:25 AM)",
+            "lat": 12.9716,
+            "lng": 77.5946
+          }
+        ]
+      },
+      {
+        "id": "R-3",
+        "name": "East Metro Reserve",
+        "stops": [
+          "East Metro Station (07:35 AM)",
+          "Library Square (07:55 AM)",
+          "College Main Block (08:20 AM)"
+        ],
+        "stopCoords": [
+          {
+            "name": "East Metro Station (07:35 AM)",
+            "lat": 12.9784,
+            "lng": 77.6408
+          },
+          {
+            "name": "Library Square (07:55 AM)",
+            "lat": 12.9752,
+            "lng": 77.6145
+          },
+          {
+            "name": "College Main Block (08:20 AM)",
+            "lat": 12.9716,
+            "lng": 77.5946
+          }
+        ]
+      }
+    ],
+    "students": [
+      {
+        "id": "STU-101",
+        "loginId": "student01",
+        "name": "Aarav Sharma",
+        "phone": "+91 91234 56701",
+        "busId": "BUS-101",
+        "temporaryReallocation": null,
+        "pickupStop": "City Central Plaza (07:45 AM)",
+        "totalFee": 12000,
+        "paidFee": 8000,
+        "installments": [
+          {
+            "label": "Installment 1 (Semester Start)",
+            "amount": 8000,
+            "dueDate": "2026-08-10",
+            "status": "Paid"
+          },
+          {
+            "label": "Installment 2 (Mid-Semester)",
+            "amount": 4000,
+            "dueDate": "2026-12-15",
+            "status": "Due"
+          }
+        ],
+        "confirmation": {
+          "date": "2026-11-29",
+          "status": "YES",
+          "pickedUp": false
+        }
+      },
+      {
+        "id": "STU-102",
+        "loginId": "student02",
+        "name": "Priya Patel",
+        "phone": "+91 91234 56702",
+        "busId": "BUS-101",
+        "temporaryReallocation": null,
+        "pickupStop": "North Gate Terminal (07:30 AM)",
+        "totalFee": 12000,
+        "paidFee": 12000,
+        "installments": [
+          {
+            "label": "Full Annual Pass",
+            "amount": 12000,
+            "dueDate": "2026-08-10",
+            "status": "Paid"
+          }
+        ],
+        "confirmation": {
+          "date": "2026-11-29",
+          "status": "YES",
+          "pickedUp": true
+        }
+      },
+      {
+        "id": "STU-103",
+        "loginId": "student03",
+        "name": "Rohan Verma",
+        "phone": "+91 91234 56703",
+        "busId": "BUS-101",
+        "temporaryReallocation": null,
+        "pickupStop": "Green Park Junction (08:00 AM)",
+        "totalFee": 12000,
+        "paidFee": 6000,
+        "installments": [
+          {
+            "label": "Installment 1",
+            "amount": 6000,
+            "dueDate": "2026-08-10",
+            "status": "Paid"
+          },
+          {
+            "label": "Installment 2",
+            "amount": 6000,
+            "dueDate": "2026-12-15",
+            "status": "Due"
+          }
+        ],
+        "confirmation": {
+          "date": "2026-11-29",
+          "status": "YES",
+          "pickedUp": false
+        }
+      },
+      {
+        "id": "STU-104",
+        "loginId": "student04",
+        "name": "Meera Iyer",
+        "phone": "+91 91234 56704",
+        "busId": "BUS-102",
+        "temporaryReallocation": null,
+        "pickupStop": "Lakeview Avenue (07:45 AM)",
+        "totalFee": 11000,
+        "paidFee": 11000,
+        "installments": [
+          {
+            "label": "Full Semester Fee",
+            "amount": 11000,
+            "dueDate": "2026-08-10",
+            "status": "Paid"
+          }
+        ],
+        "confirmation": {
+          "date": "2026-11-29",
+          "status": "NO",
+          "pickedUp": false
+        }
+      }
+    ],
+    "trips": {
+      "BUS-101": {
+        "status": "Idle",
+        "activeStopIndex": 0,
+        "startedAt": null,
+        "endedAt": null
+      },
+      "BUS-102": {
+        "status": "Idle",
+        "activeStopIndex": 0,
+        "startedAt": null,
+        "endedAt": null
+      },
+      "BUS-103": {
+        "status": "Idle",
+        "activeStopIndex": 0,
+        "startedAt": null,
+        "endedAt": null
+      }
+    },
+    "busLocations": {},
+    "notifications": [
+      {
+        "id": "NOTIF-1",
+        "title": "Morning Bus Timing Reminder (Demo)",
+        "message": "Students are requested to arrive at their pickup stop 5 minutes before scheduled departure.",
+        "targetRole": "all",
+        "author": "Transport Authority",
+        "createdAt": "Today, 07:00 AM"
+      },
+      {
+        "id": "NOTIF-2",
+        "title": "Semester Transport Fee Window (Demo)",
+        "message": "Second installment demo records are due by December 15. Check your Fee Status card for details.",
+        "targetRole": "student",
+        "author": "Transport Authority",
+        "createdAt": "Yesterday, 04:30 PM"
+      },
+      {
+        "id": "NOTIF-3",
+        "title": "Daily Trip Log Reminder (Demo)",
+        "message": "Drivers must use START RIDE before departing the terminal and END RIDE upon campus arrival.",
+        "targetRole": "driver",
+        "author": "Transport Authority",
+        "createdAt": "Yesterday, 02:15 PM"
+      }
+    ],
+    "emergencies": [
+      {
+        "id": "EMG-1001",
+        "busId": "BUS-102",
+        "driverId": "DRV-102",
+        "driverName": "Suresh Nair",
+        "type": "Bus Breakdown",
+        "location": "Lakeview Avenue Signal",
+        "description": "Sample Resolved Case: Minor radiator coolant warning resolved at depot; standby bus BUS-103 was placed on alert.",
+        "passengerCount": 1,
+        "status": "Resolved",
+        "rejectedBusIds": [],
+        "assignedBuses": [
+          {
+            "busId": "BUS-103",
+            "driverId": "DRV-103",
+            "driverName": "Anil Menon",
+            "driverPhone": "+91 98765 43212",
+            "allocatedCount": 1
+          }
+        ],
+        "createdAt": "Yesterday, 07:50 AM",
+        "resolvedAt": "Yesterday, 08:15 AM",
+        "resolutionNote": "Coolant hose replaced; BUS-102 cleared for normal service."
+      }
+    ],
+    "qrPayment": {
+      "upiId": "smartbus.demo@collegebank",
+      "accountName": "College Transport Department (Demo)",
+      "note": "Phase 1 Placeholder QR: Official Transport Department QR code and payment gateway verification will be added later."
+    }
+  }
+}

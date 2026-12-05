@@ -1,0 +1,363 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // =========================================================================
+    // SMART BUS FIRESTORE SECURITY RULES (HARDENED)
+    // =========================================================================
+    // SECURITY PRINCIPLES ENFORCED:
+    // 1. Default deny across the entire database; zero public internet access.
+    // 2. Zero self-assigned roles or Anonymous Auth role escalation:
+    //    - Clients CANNOT create or update their own `/users/{uid}` role docs.
+    //    - `authority` privileges require a non-anonymous Firebase Auth user
+    //      with either Custom Claim `role == 'authority'` or an Admin-provisioned
+    //      `/users/{uid}` document (`role == 'authority'`).
+    //    - `driver` and `student` access require an Admin-provisioned
+    //      `/users/{uid}` document tied to their actual `driverId`/`assignedBusId`
+    //      or `studentId`.
+    // 3. No `isDatabaseUnseeded()` backdoor: initial fleet/student seeding
+    //    must be performed by a verified Authority account or Firebase Console.
+    // 4. Least-privilege field & assignment checks on every collection.
+    // =========================================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAnonymousUser() {
+      return isSignedIn()
+        && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    function hasUserDoc() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAuthority() {
+      return isSignedIn()
+        && !isAnonymousUser()
+        && (
+          request.auth.token.role == 'authority'
+          || (hasUserDoc() && userDoc().role == 'authority')
+        );
+    }
+
+    function isDriver() {
+      return isSignedIn()
+        && hasUserDoc()
+        && userDoc().role == 'driver'
+        && userDoc().driverId is string
+        && userDoc().driverId.size() > 0
+        && userDoc().assignedBusId is string
+        && userDoc().assignedBusId.size() > 0;
+    }
+
+    function isStudent() {
+      return isSignedIn()
+        && hasUserDoc()
+        && userDoc().role == 'student'
+        && userDoc().studentId is string
+        && userDoc().studentId.size() > 0;
+    }
+
+    function hasValidRole() {
+      return isAuthority() || isDriver() || isStudent();
+    }
+
+    function isAssignedDriverForBus(busId) {
+      return isDriver() && userDoc().assignedBusId == busId;
+    }
+
+    function isDriverOfStudent(studentData) {
+      return isDriver()
+        && (
+          studentData.busId == userDoc().assignedBusId
+          || (
+            studentData.temporaryReallocation is map
+            && studentData.temporaryReallocation.replacementBusId == userDoc().assignedBusId
+          )
+        );
+    }
+
+    function isStudentAssignedToBus(busId) {
+      return isStudent()
+        && exists(/databases/$(database)/documents/students/$(userDoc().studentId))
+        && (
+          get(/databases/$(database)/documents/students/$(userDoc().studentId)).data.busId == busId
+          || (
+            get(/databases/$(database)/documents/students/$(userDoc().studentId)).data.temporaryReallocation is map
+            && get(/databases/$(database)/documents/students/$(userDoc().studentId)).data.temporaryReallocation.replacementBusId == busId
+          )
+        );
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. User Role Profiles (/users/{uid})
+    // -------------------------------------------------------------------------
+    // Prevents self-assignment of `authority`, `driver`, or `student` roles
+    // and blocks role escalation via Firebase Anonymous Authentication.
+    // Only a verified non-anonymous Authority user (or Firebase Console/Admin SDK)
+    // may create, update, or delete `/users/{uid}` documents.
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAuthority());
+      allow create, update: if isAuthority()
+        && request.resource.data.role in ['student', 'driver', 'authority'];
+      allow delete: if isAuthority();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. Live GPS Locations (/gpsLocations/{busId})
+    // -------------------------------------------------------------------------
+    // Real GPS writes restricted strictly to the assigned Driver for `busId`
+    // (or Authority) with valid coordinate ranges, timestamp, and `source == 'gps'`.
+    match /gpsLocations/{busId} {
+      allow read: if hasValidRole();
+      allow create, update: if (isAssignedDriverForBus(busId) || isAuthority())
+        && request.resource.data.busId == busId
+        && request.resource.data.latitude is number
+        && request.resource.data.longitude is number
+        && request.resource.data.latitude >= -90 && request.resource.data.latitude <= 90
+        && request.resource.data.longitude >= -180 && request.resource.data.longitude <= 180
+        && request.resource.data.timestamp is number
+        && request.resource.data.timestamp > 0
+        && request.resource.data.tripStatus in ['Idle', 'In Progress', 'Completed']
+        && request.resource.data.isSharing is bool
+        && request.resource.data.source == 'gps'
+        && (isAuthority() || request.resource.data.driverId == userDoc().driverId);
+      allow delete: if isAuthority();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. Fleet Buses (/buses/{busId})
+    // -------------------------------------------------------------------------
+    // Authority manages fleet creation, seats, assignments, and schedules.
+    // Assigned driver may only update operational status/scheduleStatus (e.g.
+    // marking Emergency or Delayed), never seat counts or driver/route links.
+    match /buses/{busId} {
+      allow read: if hasValidRole();
+      allow create, delete: if isAuthority();
+      allow update: if isAuthority()
+        || (
+          isAssignedDriverForBus(busId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'scheduleStatus'])
+          && request.resource.data.status in ['Active', 'Standby', 'Emergency', 'Unavailable', 'Maintenance']
+          && request.resource.data.scheduleStatus in ['On Time', 'Delayed', 'Not Started']
+        );
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. Drivers & Routes (/drivers/{driverId}, /routes/{routeId})
+    // -------------------------------------------------------------------------
+    match /drivers/{driverId} {
+      allow read: if hasValidRole();
+      allow create, update, delete: if isAuthority();
+    }
+
+    match /routes/{routeId} {
+      allow read: if hasValidRole();
+      allow create, update, delete: if isAuthority();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. Students (/students/{studentId})
+    // -------------------------------------------------------------------------
+    // Read scoped to Authority, the student themselves, or their assigned driver.
+    // Students can only update `confirmation` (and cannot forge `pickedUp: true`).
+    // Drivers can only toggle `confirmation.pickedUp` for confirmed YES riders
+    // assigned to their bus. Fees, busId, and reallocations are Authority-only.
+    match /students/{studentId} {
+      allow read: if isAuthority()
+        || (isStudent() && userDoc().studentId == studentId)
+        || isDriverOfStudent(resource.data);
+
+      allow create, delete: if isAuthority();
+
+      allow update: if isAuthority()
+        || (
+          isStudent()
+          && userDoc().studentId == studentId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmation'])
+          && request.resource.data.confirmation is map
+          && request.resource.data.confirmation.date is string
+          && request.resource.data.confirmation.status in ['YES', 'NO', 'PENDING']
+          && request.resource.data.confirmation.pickedUp is bool
+          && (
+            request.resource.data.confirmation.pickedUp == false
+            || (
+              resource.data.confirmation is map
+              && resource.data.confirmation.date == request.resource.data.confirmation.date
+              && resource.data.confirmation.pickedUp == true
+            )
+          )
+        )
+        || (
+          isDriverOfStudent(resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmation'])
+          && resource.data.confirmation is map
+          && resource.data.confirmation.status == 'YES'
+          && request.resource.data.confirmation is map
+          && request.resource.data.confirmation.date == resource.data.confirmation.date
+          && request.resource.data.confirmation.status == 'YES'
+          && request.resource.data.confirmation.pickedUp is bool
+        );
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. Daily Attendance (/attendance/{attendanceId})
+    // -------------------------------------------------------------------------
+    // Enforces `{date}_{studentId}` key format, role-scoped reads, and prevents
+    // students from spoofing boarding (`pickedUp`) or arbitrary student/bus IDs.
+    match /attendance/{attendanceId} {
+      allow read: if isAuthority()
+        || (isStudent() && resource.data.studentId == userDoc().studentId)
+        || (isDriver() && resource.data.busId == userDoc().assignedBusId);
+
+      allow create: if isAuthority()
+        || (
+          isStudent()
+          && request.resource.data.studentId == userDoc().studentId
+          && request.resource.data.date is string
+          && attendanceId == request.resource.data.date + '_' + userDoc().studentId
+          && request.resource.data.status in ['YES', 'NO', 'PENDING']
+          && request.resource.data.pickedUp == false
+          && request.resource.data.busId is string
+          && isStudentAssignedToBus(request.resource.data.busId)
+        );
+
+      allow update: if isAuthority()
+        || (
+          isStudent()
+          && resource.data.studentId == userDoc().studentId
+          && request.resource.data.studentId == resource.data.studentId
+          && request.resource.data.permanentBusId == resource.data.permanentBusId
+          && request.resource.data.busId == resource.data.busId
+          && request.resource.data.date == resource.data.date
+          && request.resource.data.status in ['YES', 'NO', 'PENDING']
+          && request.resource.data.pickedUp is bool
+          && (
+            request.resource.data.pickedUp == false
+            || resource.data.pickedUp == true
+          )
+        )
+        || (
+          isDriver()
+          && resource.data.busId == userDoc().assignedBusId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pickedUp', 'updatedAt'])
+          && resource.data.status == 'YES'
+          && request.resource.data.pickedUp is bool
+        );
+
+      allow delete: if isAuthority();
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. Bus Allocations (/busAllocations/{busId})
+    // -------------------------------------------------------------------------
+    // Authority has full control over bus allocations, driver/route links,
+    // capacities, and emergency reassignments.
+    // Drivers CANNOT modify busAllocations.
+    // A student may ONLY update daily confirmation seat metrics on their own
+    // currently assigned (or replacement) bus, with seat count invariants.
+    match /busAllocations/{busId} {
+      allow read: if hasValidRole();
+      allow create, delete: if isAuthority();
+      allow update: if isAuthority()
+        || (
+          isStudentAssignedToBus(busId)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['confirmedCount', 'vacantSeats', 'confirmedStudentIds', 'updatedAt'])
+          && request.resource.data.busId == busId
+          && request.resource.data.confirmedCount is int
+          && request.resource.data.vacantSeats is int
+          && request.resource.data.confirmedCount >= 0
+          && request.resource.data.vacantSeats >= 0
+          && request.resource.data.confirmedCount <= resource.data.totalSeats
+          && request.resource.data.vacantSeats == resource.data.totalSeats - request.resource.data.confirmedCount
+          && request.resource.data.confirmedStudentIds is list
+          && request.resource.data.confirmedStudentIds.size() == request.resource.data.confirmedCount
+          && request.resource.data.confirmedStudentIds.toSet().size() == request.resource.data.confirmedCount
+          && resource.data.confirmedStudentIds is list
+          && request.resource.data.confirmedStudentIds.toSet()
+            .difference(resource.data.confirmedStudentIds.toSet())
+            .hasOnly([userDoc().studentId])
+          && resource.data.confirmedStudentIds.toSet()
+            .difference(request.resource.data.confirmedStudentIds.toSet())
+            .hasOnly([userDoc().studentId])
+        );
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. Trips (/trips/{busId})
+    // -------------------------------------------------------------------------
+    match /trips/{busId} {
+      allow read: if hasValidRole();
+      allow create, update: if isAuthority()
+        || (
+          isAssignedDriverForBus(busId)
+          && request.resource.data.busId == busId
+          && request.resource.data.status in ['Idle', 'In Progress', 'Completed']
+        );
+      allow delete: if isAuthority();
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. Emergency Reports & Reallocations (/emergencies/{emergencyId})
+    // -------------------------------------------------------------------------
+    // Only the assigned Driver for the affected bus (or Authority) may file a
+    // new `Pending` emergency report with empty replacement assignments.
+    // Only Authority may review, reject, approve replacements, or resolve.
+    match /emergencies/{emergencyId} {
+      allow read: if hasValidRole();
+      allow create: if isAuthority()
+        || (
+          isAssignedDriverForBus(request.resource.data.busId)
+          && request.resource.data.id == emergencyId
+          && request.resource.data.driverId == userDoc().driverId
+          && request.resource.data.status == 'Pending'
+          && request.resource.data.type in ['Bus Breakdown', 'Mechanical Failure', 'Accident', 'Medical Emergency', 'Other']
+          && request.resource.data.assignedBuses is list
+          && request.resource.data.assignedBuses.size() == 0
+          && request.resource.data.rejectedBusIds is list
+          && request.resource.data.rejectedBusIds.size() == 0
+        );
+      allow update, delete: if isAuthority();
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. Notifications (/notifications/{notificationId})
+    // -------------------------------------------------------------------------
+    // Only Authority may broadcast announcements to students/all or modify/delete.
+    // Drivers may only create emergency alert notifications targeted to Authority.
+    match /notifications/{notificationId} {
+      allow read: if hasValidRole();
+      allow create: if isAuthority()
+        || (
+          isDriver()
+          && request.resource.data.id == notificationId
+          && request.resource.data.targetRole == 'authority'
+          && request.resource.data.category == 'emergency'
+          && request.resource.data.title is string
+          && request.resource.data.message is string
+        );
+      allow update, delete: if isAuthority();
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. Shared App Settings (/appSettings/{docId})
+    // -------------------------------------------------------------------------
+    match /appSettings/{docId} {
+      allow read: if hasValidRole();
+      allow create, update, delete: if isAuthority();
+    }
+
+    // Explicit catch-all deny for any unlisted collection/path
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

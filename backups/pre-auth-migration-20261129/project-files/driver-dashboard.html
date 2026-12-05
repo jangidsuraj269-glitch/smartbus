@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Driver Dashboard — Smart Bus</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dashboard-body" data-page="dashboard" data-role="driver">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="dashboard-layout">
+      <!-- Desktop Sidebar & Mobile Drawer -->
+      <aside id="dashboard-sidebar" class="sidebar" aria-label="Driver navigation">
+        <div class="sidebar-header">
+          <a href="index.html" class="brand-link">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6v6" />
+                <path d="M15 6v6" />
+                <path d="M2 12h19.6" />
+                <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+                <circle cx="7" cy="18" r="2" />
+                <path d="M9 18h5" />
+                <circle cx="16" cy="18" r="2" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Smart Bus</span>
+              <span class="brand-tagline">Driver Portal</span>
+            </span>
+          </a>
+          <button
+            type="button"
+            id="sidebar-close-btn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation menu"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="sidebar-role-card">
+          <div class="sidebar-role-label">Signed In Role: Driver</div>
+          <div class="sidebar-user-name" data-user-name>Rajesh Kumar</div>
+          <div class="sidebar-user-id" data-user-id>ID: driver01 (Demo)</div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Dashboard sections">
+          <button type="button" class="nav-item is-active" data-section="overview" data-card-target="driver-overview">
+            Overview
+          </button>
+          <button type="button" class="nav-item" data-section="start-trip" data-card-target="card-start-trip">
+            Start / Stop Trip
+          </button>
+          <button type="button" class="nav-item" data-section="gps-map" data-card-target="card-driver-gps-map">
+            Live GPS Map
+          </button>
+          <button type="button" class="nav-item" data-section="assigned-bus" data-card-target="card-assigned-bus">
+            Assigned Bus
+          </button>
+          <button type="button" class="nav-item" data-section="vacant-seats" data-card-target="card-seat-capacity">
+            Seat Capacity
+          </button>
+          <button type="button" class="nav-item" data-section="passengers" data-card-target="card-todays-passengers">
+            Today's Passenger List
+          </button>
+          <button type="button" class="nav-item" data-section="route" data-card-target="card-route">
+            Route &amp; Timings
+          </button>
+          <button type="button" class="nav-item" data-section="notifications" data-card-target="card-driver-notifications">
+            Notifications
+          </button>
+          <button type="button" class="nav-item" data-section="emergency" data-card-target="card-emergency-report">
+            Emergency / Breakdown
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="index.html" class="btn btn-logout btn-sm">Back to Role Selection</a>
+          <button type="button" class="btn btn-logout btn-sm" data-logout-btn>
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Area -->
+      <div class="dashboard-main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="menu-toggle-btn"
+              class="menu-toggle-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="dashboard-sidebar"
+            >
+              &#9776;
+            </button>
+            <div class="topbar-title-group">
+              <h1 class="topbar-title">Driver Dashboard</h1>
+              <p class="topbar-subtitle">Phase 1 Demo Mode &bull; Saved Locally</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <main id="driver-overview" class="dashboard-content">
+          <!-- Dynamic Emergency Status / Replacement Assignment Alert Banner -->
+          <section id="driver-emergency-alert-slot" aria-live="polite"></section>
+
+          <!-- 1. TOP SECTION: Driver Name, Assigned Bus Number, START RIDE & END RIDE -->
+          <section id="card-start-trip" class="hero-action-card" aria-labelledby="driver-hero-heading">
+            <div class="hero-action-header">
+              <div>
+                <div class="hero-action-eyebrow">Active Duty (Demo)</div>
+                <h2 id="driver-hero-heading" class="hero-action-title">
+                  <span id="driver-name-display" data-user-name>Rajesh Kumar</span>
+                </h2>
+                <p class="hero-action-sub">
+                  Assigned Bus: <strong id="driver-bus-value">BUS-101</strong> &bull;
+                  <span id="driver-trip-value">Status: Idle</span>
+                </p>
+              </div>
+              <span id="driver-trip-badge" class="status-pill is-amber">Idle</span>
+            </div>
+
+            <p id="driver-trip-desc" class="dash-card-desc" style="margin-bottom:0.9rem;">
+              Start your trip to share live browser GPS coordinates, and stop trip when finished.
+            </p>
+
+            <div class="btn-row">
+              <button type="button" id="btn-start-trip" class="btn btn-success btn-lg">
+                Start Trip
+              </button>
+              <button type="button" id="btn-end-trip" class="btn btn-navy btn-lg">
+                End Trip
+              </button>
+              <button type="button" id="btn-open-assigned-bus" class="btn btn-secondary btn-lg">
+                Assigned Bus Info
+              </button>
+            </div>
+          </section>
+
+          <!-- 1B. LIVE GPS TRACKING MAP & TELEMETRY -->
+          <section id="card-driver-gps-map" class="dash-card" style="margin-bottom:1.35rem;" aria-labelledby="driver-map-heading">
+            <div class="dash-section-header">
+              <div>
+                <h2 id="driver-map-heading" class="dash-section-title">Live GPS Tracking Map</h2>
+                <p id="driver-gps-mode-desc" class="dash-section-subtitle">
+                  Press Start Trip to request GPS location permission and broadcast real coordinates.
+                </p>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <span id="driver-gps-status-badge" class="status-pill is-amber">GPS Standby</span>
+                <span id="driver-sync-mode-badge" class="demo-tag">Real GPS</span>
+              </div>
+            </div>
+
+            <div id="driver-gps-alert" class="form-alert" role="alert" aria-live="polite"></div>
+
+            <div class="seat-metrics-grid" style="margin-bottom:0.9rem;">
+              <div class="info-stat-box">
+                <div class="info-stat-label">GPS Accuracy</div>
+                <div id="driver-gps-accuracy" class="info-stat-value">--</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Last Location Update</div>
+                <div id="driver-gps-updated" class="info-stat-value">Not Started</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Coordinates</div>
+                <div id="driver-gps-coords" class="info-stat-value">--</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Data Source</div>
+                <div id="driver-gps-source" class="info-stat-value">Waiting for GPS</div>
+              </div>
+            </div>
+
+            <div id="driver-live-map" class="live-map-container" aria-label="Driver live bus tracking map"></div>
+          </section>
+
+          <!-- 2. SEAT CAPACITY CARD WITH VISUAL PROGRESS BAR -->
+          <section id="card-seat-capacity" class="seat-capacity-card" aria-labelledby="seat-cap-heading">
+            <div class="dash-section-header">
+              <div>
+                <h2 id="seat-cap-heading" class="dash-section-title">Seat Capacity Overview</h2>
+                <p id="driver-vacant-seats-desc" class="dash-section-subtitle">
+                  Calculated from today's confirmed student riders
+                </p>
+              </div>
+              <button type="button" id="btn-open-vacant-seats" class="btn btn-secondary btn-xs">
+                Seat Breakdown
+              </button>
+            </div>
+
+            <div class="seat-metrics-grid">
+              <div class="info-stat-box">
+                <div class="info-stat-label">Total Seats</div>
+                <div id="driver-total-seats-value" class="info-stat-value">40</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Confirmed Today</div>
+                <div id="driver-passengers-value" class="info-stat-value">2</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Students Picked Up</div>
+                <div id="driver-picked-up-value" class="info-stat-value">1</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Vacant Seats</div>
+                <div id="driver-vacant-seats-value" class="info-stat-value">38</div>
+              </div>
+            </div>
+
+            <div class="seat-progress-wrap">
+              <div class="seat-progress-header">
+                <span>Confirmed Seat Occupancy</span>
+                <span id="driver-seat-progress-label">0% Occupied</span>
+              </div>
+              <div class="seat-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="driver-seat-progressbar">
+                <div id="driver-seat-progress-fill" class="seat-progress-fill"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. TODAY'S PASSENGER LIST -->
+          <section id="card-todays-passengers" class="dash-card" style="margin-bottom:1.25rem;" aria-labelledby="passenger-list-heading">
+            <div class="dash-section-header">
+              <div>
+                <h2 id="passenger-list-heading" class="dash-section-title">Today's Passenger List</h2>
+                <p id="driver-passengers-desc" class="dash-section-subtitle">
+                  Demo students assigned to your bus
+                </p>
+              </div>
+              <button type="button" id="btn-open-passengers" class="btn btn-secondary btn-sm">
+                Expand List
+              </button>
+            </div>
+
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Pickup Point</th>
+                    <th>Passenger Status</th>
+                    <th>Pickup Action</th>
+                  </tr>
+                </thead>
+                <tbody id="driver-passenger-table-body">
+                  <tr>
+                    <td colspan="4">Loading demo passengers...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 4. ROUTE & TIMINGS + NOTIFICATIONS -->
+          <section class="cards-grid-2" style="margin-bottom:1.25rem;">
+            <!-- Route & Fixed Departure/Arrival Timings -->
+            <article id="card-route" class="dash-card">
+              <div class="dash-card-top">
+                <span class="dash-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="19" r="3" />
+                    <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                    <circle cx="18" cy="5" r="3" />
+                  </svg>
+                </span>
+                <span class="demo-tag">Route &amp; Timings</span>
+              </div>
+              <h3 class="dash-card-title">Route and Stops</h3>
+              <p id="driver-route-value" class="dash-card-value">North Campus Express</p>
+              <div class="detail-grid" style="margin-bottom:0.75rem;">
+                <div class="detail-item">
+                  <div class="detail-label">Fixed Departure</div>
+                  <div id="driver-departure-time" class="detail-value">07:30 AM</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Fixed Arrival</div>
+                  <div id="driver-arrival-time" class="detail-value">08:20 AM</div>
+                </div>
+              </div>
+              <ul id="driver-route-stops-list" class="route-stops-list"></ul>
+              <div class="dash-card-footer">
+                <button type="button" id="btn-open-route" class="btn btn-secondary btn-sm btn-full">
+                  View Full Route Details
+                </button>
+              </div>
+            </article>
+
+            <!-- Notifications + Assigned Bus Quick Card -->
+            <div style="display:flex;flex-direction:column;gap:1rem;">
+              <article id="card-assigned-bus" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8 6v6" /><path d="M15 6v6" /><path d="M2 12h19.6" />
+                      <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+                      <circle cx="7" cy="18" r="2" /><path d="M9 18h5" /><circle cx="16" cy="18" r="2" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Demo Fleet</span>
+                </div>
+                <h3 class="dash-card-title">Assigned Bus Details</h3>
+                <p id="driver-bus-desc" class="dash-card-desc">
+                  Loading assigned bus status...
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-total-seats" class="btn btn-secondary btn-sm btn-full">
+                    Capacity &amp; Bus Summary
+                  </button>
+                </div>
+              </article>
+
+              <article id="card-driver-notifications" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Announcements</span>
+                </div>
+                <h3 class="dash-card-title">Notifications</h3>
+                <p id="driver-notif-value" class="dash-card-value">0 Announcements</p>
+                <p id="driver-notif-desc" class="dash-card-desc">
+                  View notices from the Transport Authority.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-driver-notifications" class="btn btn-secondary btn-sm btn-full">
+                    Open Notifications
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 5. SEPARATE EMERGENCY / BUS BREAKDOWN ZONE -->
+          <section id="card-emergency-report" class="emergency-zone-card" aria-labelledby="emg-zone-heading">
+            <div class="dash-section-header" style="margin-bottom:0;">
+              <div style="display:flex;align-items:center;gap:0.75rem;">
+                <span class="dash-card-icon is-alert" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 id="emg-zone-heading" class="dash-card-title" style="margin:0;color:var(--red-text);">
+                    Emergency / Bus Breakdown
+                  </h2>
+                  <p class="dash-section-subtitle">
+                    <span id="driver-emergency-value">0 Open Reports</span> &bull; Separated from Start Ride to prevent accidental taps
+                  </p>
+                </div>
+              </div>
+              <button type="button" id="btn-open-emergency" class="btn btn-danger btn-sm">
+                Report Emergency / Breakdown
+              </button>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          Smart Bus &mdash; Driver Dashboard (Phase 1 Demo)
+        </footer>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+      <button type="button" class="mobile-bottom-btn is-active" data-section="overview" data-card-target="driver-overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Duty</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-section="passengers" data-card-target="card-todays-passengers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span>Riders</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-section="route" data-card-target="card-route">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg>
+        <span>Route</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-section="emergency" data-card-target="card-emergency-report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+        <span>SOS</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-open-menu="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
+    </nav>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-sync.js"></script>
+    <script src="js/demo-store.js"></script>
+    <script src="js/live-tracking.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/driver-dashboard.js"></script>
+  </body>
+</html>

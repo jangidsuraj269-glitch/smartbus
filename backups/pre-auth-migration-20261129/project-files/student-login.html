@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Login — Smart Bus</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="public-page" data-page="login" data-role="student">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand-link">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6v6" />
+              <path d="M15 6v6" />
+              <path d="M2 12h19.6" />
+              <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+              <circle cx="7" cy="18" r="2" />
+              <path d="M9 18h5" />
+              <circle cx="16" cy="18" r="2" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Smart Bus</span>
+            <span class="brand-tagline">College Transportation Management System</span>
+          </span>
+        </a>
+        <span class="phase-badge">Demo Login</span>
+      </div>
+    </header>
+
+    <main class="login-main">
+      <div class="login-wrapper">
+        <div class="back-bar">
+          <a href="index.html" class="btn btn-secondary btn-sm">&larr; Back to Role Selection</a>
+        </div>
+
+        <section class="login-card" aria-labelledby="login-heading">
+          <div class="login-header">
+            <span class="role-pill">Role: Student Portal</span>
+            <h1 id="login-heading" class="login-title">Student Login</h1>
+            <p class="login-subtitle">
+              Sign in to access your bus schedule and student dashboard.
+            </p>
+          </div>
+
+          <div class="demo-notice" role="note">
+            <strong>Demo Mode Only (Phase 1)</strong>
+            Real authentication is not active yet. Firebase Authentication will be
+            added in Phase 2.
+          </div>
+
+          <div id="login-alert" class="form-alert" role="alert" aria-live="polite"></div>
+
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-id" class="form-label">Student ID / Username</label>
+              <input
+                type="text"
+                id="login-id"
+                name="loginId"
+                class="form-input"
+                placeholder="e.g. student01"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <div class="password-field">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-input"
+                  placeholder="Enter demo password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  id="toggle-password"
+                  class="toggle-password-btn"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <div class="form-meta">
+              <button
+                type="button"
+                class="link-button"
+                data-coming-soon="Forgot Password"
+                data-coming-soon-msg="Password reset via email will be integrated with Firebase Authentication in Phase 2."
+              >
+                Forgot Password?
+              </button>
+              <button type="button" id="fill-demo-btn" class="link-button">
+                Fill Demo Credentials
+              </button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Login to Student Dashboard
+            </button>
+          </form>
+
+          <div class="demo-credentials-box">
+            <div class="demo-credentials-header">
+              <h2 class="demo-credentials-title">Temporary Demo Credentials</h2>
+            </div>
+            <ul class="demo-credentials-list">
+              <li>Login ID: <code>student01</code></li>
+              <li>Password: <code>student123</code></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      Smart Bus &mdash; Student Portal (Phase 1 Demo)
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-sync.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

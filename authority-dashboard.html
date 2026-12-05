@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transport Authority Dashboard — Smart Bus</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dashboard-body" data-page="dashboard" data-role="authority">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="dashboard-layout">
+      <!-- Desktop Sidebar & Mobile Drawer -->
+      <aside id="dashboard-sidebar" class="sidebar" aria-label="Transport Authority navigation">
+        <div class="sidebar-header">
+          <a href="index.html" class="brand-link">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6v6" />
+                <path d="M15 6v6" />
+                <path d="M2 12h19.6" />
+                <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+                <circle cx="7" cy="18" r="2" />
+                <path d="M9 18h5" />
+                <circle cx="16" cy="18" r="2" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Smart Bus</span>
+              <span class="brand-tagline">Authority Portal</span>
+            </span>
+          </a>
+          <button
+            type="button"
+            id="sidebar-close-btn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation menu"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="sidebar-role-card">
+          <div class="sidebar-role-label">Signed In Role: Authority</div>
+          <div class="sidebar-user-name" data-user-name>Transport Authority</div>
+          <div class="sidebar-user-id" data-user-id>ID: admin01 (Demo)</div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Dashboard sections">
+          <button type="button" class="nav-item is-active" data-section="overview" data-card-target="authority-overview">
+            Overview
+          </button>
+          <button type="button" class="nav-item" data-section="total-students" data-card-target="card-total-students">
+            Total Students
+          </button>
+          <button type="button" class="nav-item" data-section="total-buses" data-card-target="card-total-buses">
+            Total Buses
+          </button>
+          <button type="button" class="nav-item" data-section="total-drivers" data-card-target="card-total-drivers">
+            Total Drivers
+          </button>
+          <button type="button" class="nav-item" data-section="active-buses" data-card-target="card-active-buses">
+            Active Buses
+          </button>
+          <button type="button" class="nav-item" data-section="fleet-map" data-card-target="card-fleet-map">
+            Live Fleet Map
+          </button>
+          <button type="button" class="nav-item" data-section="student-management" data-card-target="card-student-management">
+            Manage Students
+          </button>
+          <button type="button" class="nav-item" data-section="bus-assignments" data-card-target="card-bus-assignments">
+            Bus Assignments
+          </button>
+          <button type="button" class="nav-item" data-section="driver-management" data-card-target="card-driver-management">
+            Manage Drivers
+          </button>
+          <button type="button" class="nav-item" data-section="bus-management" data-card-target="card-bus-management">
+            Manage Buses &amp; Capacity
+          </button>
+          <button type="button" class="nav-item" data-section="routes" data-card-target="card-routes">
+            Manage Routes
+          </button>
+          <button type="button" class="nav-item" data-section="schedules" data-card-target="card-schedules">
+            Departure &amp; Arrival Times
+          </button>
+          <button type="button" class="nav-item" data-section="fees" data-card-target="card-fees">
+            Fees &amp; Installments
+          </button>
+          <button type="button" class="nav-item" data-section="qr-payment" data-card-target="card-qr-payment">
+            Payment QR Code
+          </button>
+          <button type="button" class="nav-item" data-section="notifications" data-card-target="card-authority-notifications">
+            Notifications
+          </button>
+          <button type="button" class="nav-item" data-section="emergency-management" data-card-target="card-emergency-management">
+            Emergency Reallocation
+          </button>
+          <button type="button" class="nav-item" data-section="emergency-history" data-card-target="card-emergency-management">
+            Emergency History
+          </button>
+          <button type="button" class="nav-item" data-section="settings" data-card-target="card-authority-settings">
+            Reset Demo Data
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="index.html" class="btn btn-logout btn-sm">Back to Role Selection</a>
+          <button type="button" class="btn btn-logout btn-sm" data-logout-btn>
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Area -->
+      <div class="dashboard-main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="menu-toggle-btn"
+              class="menu-toggle-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="dashboard-sidebar"
+            >
+              &#9776;
+            </button>
+            <div class="topbar-title-group">
+              <h1 class="topbar-title">Transport Authority Dashboard</h1>
+              <p class="topbar-subtitle">Phase 1 Demo Control Center &bull; localStorage</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <main id="authority-overview" class="dashboard-content">
+          <!-- Dynamic Active Emergency Alert Banner -->
+          <section id="authority-emergency-alert-slot" aria-live="polite"></section>
+
+          <!-- 1. TOP SUMMARY KPI CARDS -->
+          <section aria-label="Fleet summary statistics">
+            <div class="kpi-grid">
+              <article id="card-total-students" class="kpi-card">
+                <span class="kpi-label">Total Students</span>
+                <span id="auth-total-students" class="kpi-value">0</span>
+                <button type="button" id="btn-open-student-list" class="btn btn-secondary btn-xs kpi-footer-btn">
+                  View List
+                </button>
+              </article>
+
+              <article id="card-total-buses" class="kpi-card">
+                <span class="kpi-label">Total Buses</span>
+                <span id="auth-total-buses" class="kpi-value">0</span>
+                <button type="button" id="btn-open-bus-list" class="btn btn-secondary btn-xs kpi-footer-btn">
+                  View Fleet
+                </button>
+              </article>
+
+              <article id="card-total-drivers" class="kpi-card">
+                <span class="kpi-label">Total Drivers</span>
+                <span id="auth-total-drivers" class="kpi-value">0</span>
+                <button type="button" id="btn-open-driver-list" class="btn btn-secondary btn-xs kpi-footer-btn">
+                  View Drivers
+                </button>
+              </article>
+
+              <article id="card-active-buses" class="kpi-card">
+                <span class="kpi-label">Active Buses</span>
+                <span id="auth-active-buses" class="kpi-value">0</span>
+                <button type="button" id="btn-open-active-buses" class="btn btn-primary btn-xs kpi-footer-btn">
+                  View Active
+                </button>
+              </article>
+            </div>
+          </section>
+
+          <!-- 1B. LIVE FLEET MAP -->
+          <section id="card-fleet-map" class="dash-card" style="margin-bottom:1.5rem;" aria-labelledby="fleet-map-heading">
+            <div class="dash-section-header">
+              <div>
+                <h2 id="fleet-map-heading" class="dash-section-title">Live Fleet Map</h2>
+                <p id="authority-map-mode-desc" class="dash-section-subtitle">
+                  Displays real GPS locations of buses currently sharing coordinates. Click any marker for details.
+                </p>
+              </div>
+              <span id="authority-map-mode-badge" class="demo-tag">Real GPS Monitor</span>
+            </div>
+
+            <div class="map-toolbar">
+              <div class="btn-row" style="width:auto;">
+                <button type="button" class="btn btn-primary btn-xs" data-fleet-filter="all">All Live GPS Buses</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-fleet-filter="active">Active Trips</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-fleet-filter="emergency">Emergencies &amp; Replacements</button>
+              </div>
+              <div class="map-legend">
+                <span class="legend-item"><span class="legend-dot is-active"></span> Active Trip</span>
+                <span class="legend-item"><span class="legend-dot is-idle"></span> Idle / Standby</span>
+                <span class="legend-item"><span class="legend-dot is-replacement"></span> Replacement</span>
+                <span class="legend-item"><span class="legend-dot is-emergency"></span> Breakdown</span>
+              </div>
+            </div>
+
+            <div id="authority-gps-alert" class="form-alert is-visible is-info" role="status" aria-live="polite" style="margin-bottom:0.85rem;">
+              Waiting for buses to start sharing real GPS location...
+            </div>
+
+            <div id="authority-fleet-map" class="live-map-container live-map-tall" aria-label="Transport Authority live fleet map"></div>
+          </section>
+
+          <!-- 2. SECTION: PEOPLE & ASSIGNMENTS -->
+          <section class="dash-section-block" aria-labelledby="sec-people-heading">
+            <div class="dash-section-header">
+              <div>
+                <h2 id="sec-people-heading" class="dash-section-title">Students, Drivers &amp; Bus Assignments</h2>
+                <p class="dash-section-subtitle">Manage people records and assign students to buses</p>
+              </div>
+              <span class="demo-tag">Demo CRUD</span>
+            </div>
+
+            <div class="cards-grid">
+              <article id="card-student-management" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Students</span>
+                </div>
+                <h3 class="dash-card-title">Manage Students</h3>
+                <p class="dash-card-desc">
+                  Add, edit, or delete demo student records and pickup stops.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-student-mgmt" class="btn btn-primary btn-sm btn-full">
+                    Manage Students
+                  </button>
+                </div>
+              </article>
+
+              <article id="card-bus-assignments" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 3h5v5" />
+                      <path d="M8 21H3v-5" />
+                      <path d="M21 3l-7 7" />
+                      <path d="M3 21l7-7" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Assignments</span>
+                </div>
+                <h3 class="dash-card-title">Assign &amp; Change Student Buses</h3>
+                <p class="dash-card-desc">
+                  Assign students to buses or change existing bus assignments across the fleet.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-bus-assignments" class="btn btn-secondary btn-sm btn-full">
+                    Manage Bus Assignments
+                  </button>
+                </div>
+              </article>
+
+              <article id="card-driver-management" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M20 21a8 8 0 1 0-16 0" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Drivers</span>
+                </div>
+                <h3 class="dash-card-title">Manage &amp; Update Drivers</h3>
+                <p class="dash-card-desc">
+                  Add or delete drivers, update driver phone/license info, and link buses.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-driver-mgmt" class="btn btn-primary btn-sm btn-full">
+                    Manage Drivers
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 3. SECTION: FLEET, CAPACITY, ROUTES & TIMINGS -->
+          <section class="dash-section-block" aria-labelledby="sec-fleet-heading">
+            <div class="dash-section-header">
+              <div>
+                <h2 id="sec-fleet-heading" class="dash-section-title">Fleet, Capacity, Routes &amp; Fixed Timings</h2>
+                <p class="dash-section-subtitle">Configure buses, seat capacities, stops, and daily schedules</p>
+              </div>
+              <span class="demo-tag">Operations</span>
+            </div>
+
+            <div class="cards-grid">
+              <article id="card-bus-management" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="14" rx="2" />
+                      <path d="M7 20h10" />
+                      <path d="M9 18v2" />
+                      <path d="M15 18v2" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Buses &amp; Seats</span>
+                </div>
+                <h3 class="dash-card-title">Manage Buses &amp; Capacity</h3>
+                <p class="dash-card-desc">
+                  Add, edit, or delete demo buses and manage each bus's total seat capacity.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-bus-mgmt" class="btn btn-primary btn-sm btn-full">
+                    Manage Buses &amp; Capacity
+                  </button>
+                </div>
+              </article>
+
+              <article id="card-routes" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="6" cy="19" r="3" />
+                      <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                      <circle cx="18" cy="5" r="3" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Stops</span>
+                </div>
+                <h3 class="dash-card-title">Manage Routes</h3>
+                <p id="auth-routes-count" class="dash-card-value">0 Active Routes</p>
+                <p class="dash-card-desc">
+                  View, add, and edit demo bus routes and ordered pickup points.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-routes" class="btn btn-secondary btn-sm btn-full">
+                    Manage Routes
+                  </button>
+                </div>
+              </article>
+
+              <article id="card-schedules" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <polyline points="12 7 12 12 15 14" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Schedules</span>
+                </div>
+                <h3 class="dash-card-title">Fixed Departure &amp; Arrival Times</h3>
+                <p class="dash-card-desc">
+                  Set fixed bus departure/arrival times and On Time / Delayed status.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-schedules" class="btn btn-secondary btn-sm btn-full">
+                    Set Bus Timings &amp; Status
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 4. SECTION: FINANCE, ANNOUNCEMENTS & EMERGENCIES -->
+          <section class="dash-section-block" aria-labelledby="sec-admin-heading">
+            <div class="dash-section-header">
+              <div>
+                <h2 id="sec-admin-heading" class="dash-section-title">Fees, QR Payment, Announcements &amp; Emergencies</h2>
+                <p class="dash-section-subtitle">Billing records, student/driver broadcasts, and emergency reallocation</p>
+              </div>
+              <span class="demo-tag">Administration</span>
+            </div>
+
+            <div class="cards-grid">
+              <article id="card-fees" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="5" width="20" height="14" rx="2" />
+                      <path d="M2 10h20" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Billing</span>
+                </div>
+                <h3 class="dash-card-title">Manage Fees &amp; Installments</h3>
+                <p id="auth-fees-summary" class="dash-card-value">Rs. 0 Pending</p>
+                <p class="dash-card-desc">
+                  View student fee balances and update paid/installment demo records.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-fees-mgmt" class="btn btn-secondary btn-sm btn-full">
+                    Manage Fees &amp; Installments
+                  </button>
+                </div>
+              </article>
+
+              <article id="card-qr-payment" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="7" />
+                      <rect x="14" y="3" width="7" height="7" />
+                      <rect x="3" y="14" width="7" height="7" />
+                      <path d="M14 14h3v3h-3z" />
+                      <path d="M20 14v7h-7" />
+                    </svg>
+                  </span>
+                  <span class="placeholder-tag">Placeholder QR</span>
+                </div>
+                <h3 class="dash-card-title">Payment QR Code</h3>
+                <p id="auth-qr-summary" class="dash-card-value">smartbus.demo@collegebank</p>
+                <p class="dash-card-desc">
+                  Edit placeholder QR details (official Transport Dept QR added in Phase 2).
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-qr-mgmt" class="btn btn-secondary btn-sm btn-full">
+                    Manage Payment QR
+                  </button>
+                </div>
+              </article>
+
+              <article id="card-authority-notifications" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Broadcast</span>
+                </div>
+                <h3 class="dash-card-title">Notifications &amp; Announcements</h3>
+                <p id="auth-notif-count" class="dash-card-value">0 Announcements</p>
+                <p class="dash-card-desc">
+                  Create and send demo announcements to Student and Driver dashboards.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-notif-mgmt" class="btn btn-secondary btn-sm btn-full">
+                    Create Announcement
+                  </button>
+                </div>
+              </article>
+
+              <article id="card-emergency-management" class="dash-card emergency-zone-card" style="padding:1.15rem;">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon is-alert" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                  </span>
+                  <span class="status-pill is-red">Emergency</span>
+                </div>
+                <h3 class="dash-card-title">Emergency Bus Reallocation</h3>
+                <p id="auth-emergency-count" class="dash-card-value">0 Open Incidents</p>
+                <p class="dash-card-desc">
+                  Review driver breakdown reports and reallocate students to a backup bus.
+                </p>
+                <div class="dash-card-footer">
+                  <div class="btn-row">
+                    <button type="button" id="btn-open-emg-mgmt" class="btn btn-danger btn-sm">
+                      Manage Emergencies
+                    </button>
+                    <button type="button" id="btn-open-emg-history" class="btn btn-secondary btn-sm">
+                      History
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article id="card-authority-settings" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                      <path d="M3 3v5h5" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Settings</span>
+                </div>
+                <h3 class="dash-card-title">Reset Demo Data</h3>
+                <p class="dash-card-value">Restore Defaults</p>
+                <p class="dash-card-desc">
+                  Restore all Phase 1 demo records in localStorage to initial sample data.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-reset-demo-data" class="btn btn-outline-danger btn-sm btn-full">
+                    Reset Demo Data
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          Smart Bus &mdash; Transport Authority Dashboard (Phase 1 Demo)
+        </footer>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+      <button type="button" class="mobile-bottom-btn is-active" data-section="overview" data-card-target="authority-overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Overview</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-section="bus-management" data-card-target="card-bus-management">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10"/></svg>
+        <span>Buses</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-section="student-management" data-card-target="card-student-management">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span>Students</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-section="emergency-management" data-card-target="card-emergency-management">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+        <span>Alerts</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-open-menu="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
+    </nav>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-sync.js"></script>
+    <script src="js/demo-store.js"></script>
+    <script src="js/live-tracking.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/authority-dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1333 @@
+{
+  "projectId": "smart-bus-a588c",
+  "attemptedAt": "2026-11-29T05:45:59.191Z",
+  "collections": {
+    "users": [
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/users/7yZbEPjjUeMakrHBf3T77oiAypf2",
+        "fields": {
+          "studentId": {
+            "stringValue": "STU-101"
+          },
+          "displayName": {
+            "stringValue": "Aarav Sharma"
+          },
+          "role": {
+            "stringValue": "student"
+          },
+          "driverId": {
+            "stringValue": ""
+          },
+          "loginId": {
+            "stringValue": "student01"
+          },
+          "authMode": {
+            "stringValue": "anonymous-demo-bridge"
+          },
+          "updatedAt": {
+            "integerValue": "1795927984142"
+          },
+          "uid": {
+            "stringValue": "7yZbEPjjUeMakrHBf3T77oiAypf2"
+          },
+          "assignedBusId": {
+            "stringValue": "BUS-101"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.469761Z",
+        "updateTime": "2026-11-29T04:53:04.469761Z"
+      }
+    ],
+    "buses": [
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/buses/BUS-101",
+        "fields": {
+          "regNumber": {
+            "stringValue": "KA-01-SB-101"
+          },
+          "arrivalTime": {
+            "stringValue": "08:20 AM"
+          },
+          "departureTime": {
+            "stringValue": "07:30 AM"
+          },
+          "scheduleStatus": {
+            "stringValue": "Delayed"
+          },
+          "id": {
+            "stringValue": "BUS-101"
+          },
+          "driverId": {
+            "stringValue": "DRV-101"
+          },
+          "totalSeats": {
+            "integerValue": "40"
+          },
+          "status": {
+            "stringValue": "Unavailable"
+          },
+          "routeId": {
+            "stringValue": "R-1"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/buses/BUS-102",
+        "fields": {
+          "driverId": {
+            "stringValue": "DRV-102"
+          },
+          "id": {
+            "stringValue": "BUS-102"
+          },
+          "departureTime": {
+            "stringValue": "07:30 AM"
+          },
+          "routeId": {
+            "stringValue": "R-2"
+          },
+          "arrivalTime": {
+            "stringValue": "08:20 AM"
+          },
+          "status": {
+            "stringValue": "Active"
+          },
+          "scheduleStatus": {
+            "stringValue": "On Time"
+          },
+          "regNumber": {
+            "stringValue": "KA-01-SB-102"
+          },
+          "totalSeats": {
+            "integerValue": "35"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/buses/BUS-103",
+        "fields": {
+          "routeId": {
+            "stringValue": "R-3"
+          },
+          "totalSeats": {
+            "integerValue": "45"
+          },
+          "regNumber": {
+            "stringValue": "KA-01-SB-103"
+          },
+          "arrivalTime": {
+            "stringValue": "08:20 AM"
+          },
+          "status": {
+            "stringValue": "Active"
+          },
+          "driverId": {
+            "stringValue": ""
+          },
+          "id": {
+            "stringValue": "BUS-103"
+          },
+          "scheduleStatus": {
+            "stringValue": "On Time"
+          },
+          "departureTime": {
+            "stringValue": "07:30 AM"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      }
+    ],
+    "drivers": [
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/drivers/DRV-101",
+        "fields": {
+          "id": {
+            "stringValue": "DRV-101"
+          },
+          "licenseNumber": {
+            "stringValue": "DL-KA01-2021-8841"
+          },
+          "loginId": {
+            "stringValue": "driver01"
+          },
+          "assignedBusId": {
+            "stringValue": "BUS-101"
+          },
+          "phone": {
+            "stringValue": "+91 98765 43210"
+          },
+          "name": {
+            "stringValue": "Rajesh Kumar"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/drivers/DRV-102",
+        "fields": {
+          "id": {
+            "stringValue": "DRV-102"
+          },
+          "loginId": {
+            "stringValue": "driver02"
+          },
+          "assignedBusId": {
+            "stringValue": "BUS-102"
+          },
+          "phone": {
+            "stringValue": "+91 98765 43211"
+          },
+          "licenseNumber": {
+            "stringValue": "DL-KA01-2020-7723"
+          },
+          "name": {
+            "stringValue": "Suresh Nair"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      }
+    ],
+    "routes": [
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/routes/R-1",
+        "fields": {
+          "stopCoords": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "North Gate Terminal (07:30 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 13.0098
+                      },
+                      "lng": {
+                        "doubleValue": 77.5695
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "City Central Plaza (07:45 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 12.9932
+                      },
+                      "lng": {
+                        "doubleValue": 77.5812
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "Green Park Junction (08:00 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 12.9815
+                      },
+                      "lng": {
+                        "doubleValue": 77.5904
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "College Main Block (08:20 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 12.9716
+                      },
+                      "lng": {
+                        "doubleValue": 77.5946
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "stops": {
+            "arrayValue": {
+              "values": [
+                {
+                  "stringValue": "North Gate Terminal (07:30 AM)"
+                },
+                {
+                  "stringValue": "City Central Plaza (07:45 AM)"
+                },
+                {
+                  "stringValue": "Green Park Junction (08:00 AM)"
+                },
+                {
+                  "stringValue": "College Main Block (08:20 AM)"
+                }
+              ]
+            }
+          },
+          "id": {
+            "stringValue": "R-1"
+          },
+          "name": {
+            "stringValue": "North Campus Express"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/routes/R-2",
+        "fields": {
+          "name": {
+            "stringValue": "South City Shuttle"
+          },
+          "stops": {
+            "arrayValue": {
+              "values": [
+                {
+                  "stringValue": "South Railway Circle (07:25 AM)"
+                },
+                {
+                  "stringValue": "Lakeview Avenue (07:45 AM)"
+                },
+                {
+                  "stringValue": "Tech Park Gate (08:05 AM)"
+                },
+                {
+                  "stringValue": "College Main Block (08:25 AM)"
+                }
+              ]
+            }
+          },
+          "stopCoords": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "South Railway Circle (07:25 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 12.9421
+                      },
+                      "lng": {
+                        "doubleValue": 77.5752
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "Lakeview Avenue (07:45 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 12.9568
+                      },
+                      "lng": {
+                        "doubleValue": 77.5861
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "City Central Plaza (08:05 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 12.9932
+                      },
+                      "lng": {
+                        "doubleValue": 77.5812
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "College Main Block (08:25 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 12.9716
+                      },
+                      "lng": {
+                        "doubleValue": 77.5946
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "id": {
+            "stringValue": "R-2"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/routes/R-3",
+        "fields": {
+          "stops": {
+            "arrayValue": {
+              "values": [
+                {
+                  "stringValue": "East Metro Station (07:35 AM)"
+                },
+                {
+                  "stringValue": "Library Square (07:55 AM)"
+                },
+                {
+                  "stringValue": "College Main Block (08:20 AM)"
+                }
+              ]
+            }
+          },
+          "id": {
+            "stringValue": "R-3"
+          },
+          "stopCoords": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "East Metro Station (07:35 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 12.9784
+                      },
+                      "lng": {
+                        "doubleValue": 77.6408
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "Library Square (07:55 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 12.9752
+                      },
+                      "lng": {
+                        "doubleValue": 77.6145
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "name": {
+                        "stringValue": "College Main Block (08:20 AM)"
+                      },
+                      "lat": {
+                        "doubleValue": 12.9716
+                      },
+                      "lng": {
+                        "doubleValue": 77.5946
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "name": {
+            "stringValue": "East Metro Connector"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      }
+    ],
+    "students": [
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/students/STU-101",
+        "fields": {
+          "phone": {
+            "stringValue": "+91 91234 56701"
+          },
+          "paidFee": {
+            "integerValue": "8000"
+          },
+          "temporaryReallocation": {
+            "nullValue": null
+          },
+          "pickupStop": {
+            "stringValue": "City Central Plaza (07:45 AM)"
+          },
+          "loginId": {
+            "stringValue": "student01"
+          },
+          "busId": {
+            "stringValue": "BUS-101"
+          },
+          "busChangeNote": {
+            "stringValue": "Your bus assignment was changed from BUS-102 to Unassigned by Transport Authority (Demo)."
+          },
+          "totalFee": {
+            "integerValue": "12000"
+          },
+          "id": {
+            "stringValue": "STU-101"
+          },
+          "confirmation": {
+            "mapValue": {
+              "fields": {
+                "pickedUp": {
+                  "booleanValue": false
+                },
+                "date": {
+                  "stringValue": "2026-11-28"
+                },
+                "status": {
+                  "stringValue": "YES"
+                }
+              }
+            }
+          },
+          "name": {
+            "stringValue": "Aarav Sharma"
+          },
+          "previousBusId": {
+            "stringValue": "BUS-102"
+          },
+          "installments": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "label": {
+                        "stringValue": "Installment 1 (Semester Start)"
+                      },
+                      "amount": {
+                        "integerValue": "8000"
+                      },
+                      "dueDate": {
+                        "stringValue": "2026-08-10"
+                      },
+                      "status": {
+                        "stringValue": "Paid"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "label": {
+                        "stringValue": "Installment 2 (Mid-Semester)"
+                      },
+                      "amount": {
+                        "integerValue": "4000"
+                      },
+                      "dueDate": {
+                        "stringValue": "2026-12-15"
+                      },
+                      "status": {
+                        "stringValue": "Due"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/students/STU-102",
+        "fields": {
+          "busId": {
+            "stringValue": "BUS-102"
+          },
+          "phone": {
+            "stringValue": "+91 91234 56702"
+          },
+          "pickupStop": {
+            "stringValue": "North Gate Terminal (07:30 AM)"
+          },
+          "name": {
+            "stringValue": "Priya Patel"
+          },
+          "totalFee": {
+            "integerValue": "12000"
+          },
+          "busChangeNote": {
+            "stringValue": "Emergency reallocation: moved from BUS-101 to backup bus BUS-102 (Demo)."
+          },
+          "id": {
+            "stringValue": "STU-102"
+          },
+          "installments": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "label": {
+                        "stringValue": "Full Annual Pass"
+                      },
+                      "amount": {
+                        "integerValue": "12000"
+                      },
+                      "dueDate": {
+                        "stringValue": "2026-08-10"
+                      },
+                      "status": {
+                        "stringValue": "Paid"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "temporaryReallocation": {
+            "nullValue": null
+          },
+          "loginId": {
+            "stringValue": "student02"
+          },
+          "previousBusId": {
+            "stringValue": "BUS-101"
+          },
+          "confirmation": {
+            "mapValue": {
+              "fields": {
+                "date": {
+                  "stringValue": "2026-11-27"
+                },
+                "status": {
+                  "stringValue": "YES"
+                }
+              }
+            }
+          },
+          "paidFee": {
+            "integerValue": "12000"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/students/STU-103",
+        "fields": {
+          "installments": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "label": {
+                        "stringValue": "Installment 1"
+                      },
+                      "amount": {
+                        "integerValue": "6000"
+                      },
+                      "dueDate": {
+                        "stringValue": "2026-08-10"
+                      },
+                      "status": {
+                        "stringValue": "Paid"
+                      }
+                    }
+                  }
+                },
+                {
+                  "mapValue": {
+                    "fields": {
+                      "label": {
+                        "stringValue": "Installment 2"
+                      },
+                      "amount": {
+                        "integerValue": "6000"
+                      },
+                      "dueDate": {
+                        "stringValue": "2026-12-15"
+                      },
+                      "status": {
+                        "stringValue": "Due"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "name": {
+            "stringValue": "Rohan Verma"
+          },
+          "previousBusId": {
+            "stringValue": "BUS-101"
+          },
+          "id": {
+            "stringValue": "STU-103"
+          },
+          "confirmation": {
+            "mapValue": {
+              "fields": {
+                "date": {
+                  "stringValue": "2026-11-27"
+                },
+                "status": {
+                  "stringValue": "YES"
+                }
+              }
+            }
+          },
+          "loginId": {
+            "stringValue": "student03"
+          },
+          "busChangeNote": {
+            "stringValue": "Emergency reallocation: moved from BUS-101 to backup bus BUS-102 (Demo)."
+          },
+          "phone": {
+            "stringValue": "+91 91234 56703"
+          },
+          "totalFee": {
+            "integerValue": "12000"
+          },
+          "pickupStop": {
+            "stringValue": "Green Park Junction (08:00 AM)"
+          },
+          "paidFee": {
+            "integerValue": "6000"
+          },
+          "busId": {
+            "stringValue": "BUS-102"
+          },
+          "temporaryReallocation": {
+            "nullValue": null
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/students/STU-104",
+        "fields": {
+          "totalFee": {
+            "integerValue": "11000"
+          },
+          "loginId": {
+            "stringValue": "student04"
+          },
+          "pickupStop": {
+            "stringValue": "Lakeview Avenue (07:45 AM)"
+          },
+          "confirmation": {
+            "mapValue": {
+              "fields": {
+                "date": {
+                  "stringValue": "2026-11-27"
+                },
+                "status": {
+                  "stringValue": "NO"
+                }
+              }
+            }
+          },
+          "id": {
+            "stringValue": "STU-104"
+          },
+          "busId": {
+            "stringValue": "BUS-102"
+          },
+          "installments": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "label": {
+                        "stringValue": "Full Semester Fee"
+                      },
+                      "amount": {
+                        "integerValue": "11000"
+                      },
+                      "dueDate": {
+                        "stringValue": "2026-08-10"
+                      },
+                      "status": {
+                        "stringValue": "Paid"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "name": {
+            "stringValue": "Meera Iyer"
+          },
+          "phone": {
+            "stringValue": "+91 91234 56704"
+          },
+          "temporaryReallocation": {
+            "nullValue": null
+          },
+          "paidFee": {
+            "integerValue": "11000"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/students/STU-7634",
+        "fields": {
+          "phone": {
+            "stringValue": "+91 90000 00000"
+          },
+          "confirmation": {
+            "mapValue": {
+              "fields": {
+                "status": {
+                  "stringValue": "PENDING"
+                },
+                "date": {
+                  "stringValue": "2026-11-28"
+                }
+              }
+            }
+          },
+          "temporaryReallocation": {
+            "nullValue": null
+          },
+          "paidFee": {
+            "integerValue": "50000"
+          },
+          "totalFee": {
+            "integerValue": "55000"
+          },
+          "id": {
+            "stringValue": "STU-7634"
+          },
+          "busId": {
+            "stringValue": "BUS-103"
+          },
+          "pickupStop": {
+            "stringValue": "kedia  place"
+          },
+          "loginId": {
+            "stringValue": "surajbcon0288"
+          },
+          "name": {
+            "stringValue": "Suraj Jangid"
+          },
+          "installments": {
+            "arrayValue": {
+              "values": [
+                {
+                  "mapValue": {
+                    "fields": {
+                      "label": {
+                        "stringValue": "Demo Fee Plan"
+                      },
+                      "amount": {
+                        "integerValue": "55000"
+                      },
+                      "dueDate": {
+                        "stringValue": "2026-12-15"
+                      },
+                      "status": {
+                        "stringValue": "Due"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      }
+    ],
+    "attendance": [
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/attendance/2026-11-27_STU-102",
+        "fields": {
+          "status": {
+            "stringValue": "YES"
+          },
+          "pickedUp": {
+            "booleanValue": false
+          },
+          "studentId": {
+            "stringValue": "STU-102"
+          },
+          "updatedAt": {
+            "integerValue": "1795927985826"
+          },
+          "loginId": {
+            "stringValue": "student02"
+          },
+          "studentName": {
+            "stringValue": "Priya Patel"
+          },
+          "date": {
+            "stringValue": "2026-11-27"
+          },
+          "busId": {
+            "stringValue": "BUS-102"
+          },
+          "id": {
+            "stringValue": "2026-11-27_STU-102"
+          },
+          "permanentBusId": {
+            "stringValue": "BUS-102"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/attendance/2026-11-27_STU-103",
+        "fields": {
+          "busId": {
+            "stringValue": "BUS-102"
+          },
+          "id": {
+            "stringValue": "2026-11-27_STU-103"
+          },
+          "studentName": {
+            "stringValue": "Rohan Verma"
+          },
+          "permanentBusId": {
+            "stringValue": "BUS-102"
+          },
+          "updatedAt": {
+            "integerValue": "1795927985826"
+          },
+          "loginId": {
+            "stringValue": "student03"
+          },
+          "status": {
+            "stringValue": "YES"
+          },
+          "pickedUp": {
+            "booleanValue": false
+          },
+          "date": {
+            "stringValue": "2026-11-27"
+          },
+          "studentId": {
+            "stringValue": "STU-103"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/attendance/2026-11-27_STU-104",
+        "fields": {
+          "loginId": {
+            "stringValue": "student04"
+          },
+          "id": {
+            "stringValue": "2026-11-27_STU-104"
+          },
+          "studentName": {
+            "stringValue": "Meera Iyer"
+          },
+          "date": {
+            "stringValue": "2026-11-27"
+          },
+          "status": {
+            "stringValue": "NO"
+          },
+          "busId": {
+            "stringValue": "BUS-102"
+          },
+          "pickedUp": {
+            "booleanValue": false
+          },
+          "updatedAt": {
+            "integerValue": "1795927985826"
+          },
+          "permanentBusId": {
+            "stringValue": "BUS-102"
+          },
+          "studentId": {
+            "stringValue": "STU-104"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/attendance/2026-11-28_STU-101",
+        "fields": {
+          "permanentBusId": {
+            "stringValue": "BUS-101"
+          },
+          "loginId": {
+            "stringValue": "student01"
+          },
+          "studentId": {
+            "stringValue": "STU-101"
+          },
+          "updatedAt": {
+            "integerValue": "1795927985826"
+          },
+          "busId": {
+            "stringValue": "BUS-101"
+          },
+          "status": {
+            "stringValue": "YES"
+          },
+          "pickedUp": {
+            "booleanValue": false
+          },
+          "studentName": {
+            "stringValue": "Aarav Sharma"
+          },
+          "date": {
+            "stringValue": "2026-11-28"
+          },
+          "id": {
+            "stringValue": "2026-11-28_STU-101"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/attendance/2026-11-28_STU-7634",
+        "fields": {
+          "id": {
+            "stringValue": "2026-11-28_STU-7634"
+          },
+          "loginId": {
+            "stringValue": "surajbcon0288"
+          },
+          "status": {
+            "stringValue": "PENDING"
+          },
+          "studentId": {
+            "stringValue": "STU-7634"
+          },
+          "updatedAt": {
+            "integerValue": "1795927985826"
+          },
+          "studentName": {
+            "stringValue": "Suraj Jangid"
+          },
+          "permanentBusId": {
+            "stringValue": "BUS-103"
+          },
+          "busId": {
+            "stringValue": "BUS-103"
+          },
+          "date": {
+            "stringValue": "2026-11-28"
+          },
+          "pickedUp": {
+            "booleanValue": false
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      }
+    ],
+    "busAllocations": [
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/busAllocations/BUS-101",
+        "fields": {
+          "updatedAt": {
+            "integerValue": "1795927985826"
+          },
+          "activeEmergencyIds": {
+            "arrayValue": {}
+          },
+          "assignedStudentIds": {
+            "arrayValue": {
+              "values": [
+                {
+                  "stringValue": "STU-101"
+                }
+              ]
+            }
+          },
+          "reassignedStudentIds": {
+            "arrayValue": {}
+          },
+          "confirmedCount": {
+            "integerValue": "0"
+          },
+          "id": {
+            "stringValue": "BUS-101"
+          },
+          "routeId": {
+            "stringValue": "R-1"
+          },
+          "busStatus": {
+            "stringValue": "Unavailable"
+          },
+          "busId": {
+            "stringValue": "BUS-101"
+          },
+          "vacantSeats": {
+            "integerValue": "40"
+          },
+          "routeName": {
+            "stringValue": "North Campus Express"
+          },
+          "confirmedStudentIds": {
+            "arrayValue": {}
+          },
+          "driverId": {
+            "stringValue": "DRV-101"
+          },
+          "totalSeats": {
+            "integerValue": "40"
+          },
+          "driverName": {
+            "stringValue": "Rajesh Kumar"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/busAllocations/BUS-102",
+        "fields": {
+          "reassignedStudentIds": {
+            "arrayValue": {}
+          },
+          "vacantSeats": {
+            "integerValue": "35"
+          },
+          "confirmedStudentIds": {
+            "arrayValue": {}
+          },
+          "confirmedCount": {
+            "integerValue": "0"
+          },
+          "routeName": {
+            "stringValue": "South City Shuttle"
+          },
+          "routeId": {
+            "stringValue": "R-2"
+          },
+          "totalSeats": {
+            "integerValue": "35"
+          },
+          "driverName": {
+            "stringValue": "Suresh Nair"
+          },
+          "busStatus": {
+            "stringValue": "Active"
+          },
+          "id": {
+            "stringValue": "BUS-102"
+          },
+          "updatedAt": {
+            "integerValue": "1795927985826"
+          },
+          "busId": {
+            "stringValue": "BUS-102"
+          },
+          "driverId": {
+            "stringValue": "DRV-102"
+          },
+          "activeEmergencyIds": {
+            "arrayValue": {}
+          },
+          "assignedStudentIds": {
+            "arrayValue": {
+              "values": [
+                {
+                  "stringValue": "STU-102"
+                },
+                {
+                  "stringValue": "STU-103"
+                },
+                {
+                  "stringValue": "STU-104"
+                }
+              ]
+            }
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/busAllocations/BUS-103",
+        "fields": {
+          "confirmedStudentIds": {
+            "arrayValue": {}
+          },
+          "id": {
+            "stringValue": "BUS-103"
+          },
+          "routeName": {
+            "stringValue": "East Metro Connector"
+          },
+          "reassignedStudentIds": {
+            "arrayValue": {}
+          },
+          "driverId": {
+            "stringValue": ""
+          },
+          "confirmedCount": {
+            "integerValue": "0"
+          },
+          "busId": {
+            "stringValue": "BUS-103"
+          },
+          "vacantSeats": {
+            "integerValue": "45"
+          },
+          "assignedStudentIds": {
+            "arrayValue": {
+              "values": [
+                {
+                  "stringValue": "STU-7634"
+                }
+              ]
+            }
+          },
+          "activeEmergencyIds": {
+            "arrayValue": {}
+          },
+          "totalSeats": {
+            "integerValue": "45"
+          },
+          "driverName": {
+            "stringValue": ""
+          },
+          "updatedAt": {
+            "integerValue": "1795927985826"
+          },
+          "routeId": {
+            "stringValue": "R-3"
+          },
+          "busStatus": {
+            "stringValue": "Active"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      }
+    ],
+    "trips": [
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/trips/BUS-101",
+        "fields": {
+          "busId": {
+            "stringValue": "BUS-101"
+          },
+          "endedAt": {
+            "nullValue": null
+          },
+          "status": {
+            "stringValue": "In Progress"
+          },
+          "activeStopIndex": {
+            "integerValue": "1"
+          },
+          "startedAt": {
+            "stringValue": "Today, 11:03 PM"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      },
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/trips/BUS-102",
+        "fields": {
+          "endedAt": {
+            "nullValue": null
+          },
+          "busId": {
+            "stringValue": "BUS-102"
+          },
+          "startedAt": {
+            "nullValue": null
+          },
+          "status": {
+            "stringValue": "Idle"
+          },
+          "activeStopIndex": {
+            "integerValue": "3"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      }
+    ],
+    "gpsLocations": [],
+    "emergencies": [],
+    "notifications": [],
+    "appSettings": [
+      {
+        "name": "projects/smart-bus-a588c/databases/(default)/documents/appSettings/qrPayment",
+        "fields": {
+          "accountName": {
+            "stringValue": "College Transport Department (Demo)"
+          },
+          "note": {
+            "stringValue": "Phase 1 Placeholder QR: Official Transport Department QR code and payment gateway verification will be added later."
+          },
+          "upiId": {
+            "stringValue": "smartbus.demo@collegebank"
+          }
+        },
+        "createTime": "2026-11-29T04:53:04.989524Z",
+        "updateTime": "2026-11-29T04:53:04.989524Z"
+      }
+    ]
+  },
+  "documentCounts": {
+    "users": 1,
+    "buses": 3,
+    "drivers": 2,
+    "routes": 3,
+    "students": 5,
+    "attendance": 5,
+    "busAllocations": 3,
+    "trips": 2,
+    "gpsLocations": 0,
+    "emergencies": 0,
+    "notifications": 0,
+    "appSettings": 1
+  },
+  "errors": {}
+}

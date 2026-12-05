@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Bus — Read-Only Pre-Migration Backup Export</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #0b1120; color: #e2e8f0; padding: 2rem; max-width: 760px; margin: auto; }
+      button { background: #0ea5e9; color: #041322; font-weight: 700; border: none; border-radius: 8px; padding: 0.7rem 1.2rem; cursor: pointer; margin-right: 0.5rem; }
+      pre { background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 1rem; overflow: auto; max-height: 380px; }
+    </style>
+  </head>
+  <body>
+    <h1>Smart Bus Read-Only Local Backup Exporter</h1>
+    <p>Open this page on the same host/port where you tested Smart Bus to download your live browser <code>localStorage</code> and session snapshot without modifying any data.</p>
+    <button id="export-btn" type="button">Download localStorage Backup JSON</button>
+    <pre id="preview"></pre>
+    <script>
+      function readLocalBackup() {
+        const keys = [
+          "smartbus_phase1_demo_data_v1",
+          "smartbus_phase1_demo_session",
+          "smartbus_firestore_pending_queue_v1",
+          "smartbus_firestore_sync_meta_v1"
+        ];
+        const snapshot = { exportedAt: new Date().toISOString(), origin: window.location.origin, localStorage: {} };
+        keys.forEach(function (k) {
+          const raw = localStorage.getItem(k);
+          if (raw !== null) {
+            try { snapshot.localStorage[k] = JSON.parse(raw); } catch { snapshot.localStorage[k] = raw; }
+          }
+        });
+        return snapshot;
+      }
+      const initial = readLocalBackup();
+      document.getElementById("preview").textContent = JSON.stringify(initial, null, 2);
+      document.getElementById("export-btn").addEventListener("click", function () {
+        const snap = readLocalBackup();
+        const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "smartbus-browser-localStorage-backup.json";
+        a.click();
+      });
+    </script>
+  </body>
+</html>

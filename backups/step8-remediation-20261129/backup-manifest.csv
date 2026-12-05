@@ -1,0 +1,6 @@
+"File","Backup","ShaMatch","Hash"
+"js\app.js","backups\step8-remediation-20261129\js_app.js","True","F20C5151FD8BDAF4F67602D283D9DAB6B7825DFA0323EEC7CAF48581491901E3"
+"js\demo-store.js","backups\step8-remediation-20261129\js_demo-store.js","True","E0042FE53F1C3F232259936B14A054C979A804A0245EEBF12CBA1DE3412EF67D"
+"js\firebase-sync.js","backups\step8-remediation-20261129\js_firebase-sync.js","True","C298311E5B45F93D68CFD55C13CECE266B4FFC48A9C4089B17BF6DD942E56D9F"
+"js\live-tracking.js","backups\step8-remediation-20261129\js_live-tracking.js","True","4C7ED03B330A996DDF9697FD3A77CC38B15DAD9D3DE5EB5EE403643F0769105C"
+"js\authority-dashboard.js","backups\step8-remediation-20261129\js_authority-dashboard.js","True","9C1422EE5826837ED46AEC3602E3349A269B57C81CD9B040A29AEA424C81224A"

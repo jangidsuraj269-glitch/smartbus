@@ -1,0 +1,43 @@
+{
+  "projectId": "smart-bus-a588c",
+  "attemptedAt": "2026-11-29T05:44:26.275Z",
+  "collections": {},
+  "errors": {
+    "users": {
+      "code": "ENOTFOUND"
+    },
+    "buses": {
+      "code": "ENOTFOUND"
+    },
+    "drivers": {
+      "code": "ENOTFOUND"
+    },
+    "routes": {
+      "code": "ENOTFOUND"
+    },
+    "students": {
+      "code": "ENOTFOUND"
+    },
+    "attendance": {
+      "code": "ENOTFOUND"
+    },
+    "busAllocations": {
+      "code": "ENOTFOUND"
+    },
+    "trips": {
+      "code": "ENOTFOUND"
+    },
+    "gpsLocations": {
+      "code": "ENOTFOUND"
+    },
+    "emergencies": {
+      "code": "ENOTFOUND"
+    },
+    "notifications": {
+      "code": "ENOTFOUND"
+    },
+    "appSettings": {
+      "code": "ENOTFOUND"
+    }
+  }
+}

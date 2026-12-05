@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard — Smart Bus</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dashboard-body" data-page="dashboard" data-role="student">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="dashboard-layout">
+      <!-- Desktop Sidebar & Mobile Drawer -->
+      <aside id="dashboard-sidebar" class="sidebar" aria-label="Student navigation">
+        <div class="sidebar-header">
+          <a href="index.html" class="brand-link">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6v6" />
+                <path d="M15 6v6" />
+                <path d="M2 12h19.6" />
+                <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+                <circle cx="7" cy="18" r="2" />
+                <path d="M9 18h5" />
+                <circle cx="16" cy="18" r="2" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Smart Bus</span>
+              <span class="brand-tagline">Student Portal</span>
+            </span>
+          </a>
+          <button
+            type="button"
+            id="sidebar-close-btn"
+            class="sidebar-close-btn"
+            aria-label="Close navigation menu"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="sidebar-role-card">
+          <div class="sidebar-role-label">Signed In Role: Student</div>
+          <div class="sidebar-user-name" data-user-name>Aarav Sharma</div>
+          <div class="sidebar-user-id" data-user-id>ID: student01 (Demo)</div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Dashboard sections">
+          <button type="button" class="nav-item is-active" data-section="overview" data-card-target="student-overview">
+            Overview
+          </button>
+          <button type="button" class="nav-item" data-section="bus-confirmation" data-card-target="card-bus-confirmation">
+            Today's Bus Confirmation
+          </button>
+          <button type="button" class="nav-item" data-section="my-bus" data-card-target="card-my-bus">
+            Assigned Bus &amp; Timings
+          </button>
+          <button type="button" class="nav-item" data-section="driver-info" data-card-target="card-driver-info">
+            Driver Information
+          </button>
+          <button type="button" class="nav-item" data-section="bus-tracking" data-card-target="card-bus-tracking">
+            Live Bus Tracking
+          </button>
+          <button type="button" class="nav-item" data-section="fee-status" data-card-target="card-fee-status">
+            Fee Status
+          </button>
+          <button type="button" class="nav-item" data-section="notifications" data-card-target="card-notifications">
+            Notifications
+          </button>
+          <button type="button" class="nav-item" data-section="bus-change" data-card-target="card-bus-change">
+            Bus Change Info
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="index.html" class="btn btn-logout btn-sm">Back to Role Selection</a>
+          <button type="button" class="btn btn-logout btn-sm" data-logout-btn>
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Area -->
+      <div class="dashboard-main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="menu-toggle-btn"
+              class="menu-toggle-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="dashboard-sidebar"
+            >
+              &#9776;
+            </button>
+            <div class="topbar-title-group">
+              <h1 class="topbar-title">Student Dashboard</h1>
+              <p class="topbar-subtitle">Phase 1 Demo Mode &bull; Saved Locally</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <main id="student-overview" class="dashboard-content">
+          <!-- Dynamic Emergency Replacement Notification Banner -->
+          <section id="student-emergency-alert-slot" aria-live="polite"></section>
+
+          <!-- 1. TOP SECTION: Today's Bus Confirmation -->
+          <section id="card-bus-confirmation" class="hero-action-card" aria-labelledby="conf-heading">
+            <div class="hero-action-header">
+              <div>
+                <div class="hero-action-eyebrow">Daily Attendance (Demo)</div>
+                <h2 id="conf-heading" class="hero-action-title">Today's Bus Confirmation</h2>
+                <p id="student-confirmation-value" class="hero-action-sub">
+                  Selected Status: Not Confirmed Yet
+                </p>
+              </div>
+              <span id="student-confirmation-badge" class="status-pill is-amber">Pending Today</span>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="btn-confirm-yes" class="btn btn-secondary btn-lg">
+                YES, I'M COMING
+              </button>
+              <button type="button" id="btn-confirm-no" class="btn btn-secondary btn-lg">
+                NO, NOT COMING
+              </button>
+            </div>
+          </section>
+
+          <!-- 2. BELOW IT: Assigned Bus, Pickup Point, Departure, Arrival & Bus Status -->
+          <section id="card-my-bus" class="info-bar-card" aria-labelledby="bus-schedule-heading">
+            <div class="dash-section-header">
+              <div>
+                <h2 id="bus-schedule-heading" class="dash-section-title">My Bus &amp; Schedule</h2>
+                <p id="student-my-bus-desc" class="dash-section-subtitle">
+                  Demo bus assignment and fixed timings
+                </p>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <span id="student-bus-status-badge" class="status-pill is-green">On Time</span>
+                <button type="button" id="btn-open-my-bus" class="btn btn-secondary btn-sm">
+                  Full Bus Details
+                </button>
+              </div>
+            </div>
+
+            <div class="info-bar-grid">
+              <div class="info-stat-box">
+                <div class="info-stat-label">Assigned Bus Number</div>
+                <div id="student-my-bus-value" class="info-stat-value">BUS-101</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Pickup Point / Address</div>
+                <div id="student-pickup-value" class="info-stat-value">City Central Plaza</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Bus Departure Time</div>
+                <div id="student-departure-value" class="info-stat-value">07:30 AM</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Expected College Arrival</div>
+                <div id="student-arrival-value" class="info-stat-value">08:20 AM</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Bus Status</div>
+                <div id="student-bus-status-text" class="info-stat-value">On Time</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. DRIVER INFORMATION CARD -->
+          <section id="card-driver-info" class="dash-card" style="margin-bottom:1.25rem;" aria-labelledby="driver-card-heading">
+            <div class="dash-card-top">
+              <div style="display:flex;align-items:center;gap:0.8rem;">
+                <span class="dash-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M20 21a8 8 0 1 0-16 0" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 id="driver-card-heading" class="dash-card-title" style="margin:0;">Driver Information</h2>
+                  <p class="dash-section-subtitle">Simulated demo contact</p>
+                </div>
+              </div>
+              <span class="demo-tag">Demo Contact</span>
+            </div>
+
+            <div class="detail-grid" style="margin-bottom:0.9rem;">
+              <div class="detail-item">
+                <div class="detail-label">Driver Name</div>
+                <div id="student-driver-value" class="detail-value">Rajesh Kumar</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Driver Phone Number</div>
+                <div id="student-driver-phone" class="detail-value">+91 98765 43210</div>
+              </div>
+            </div>
+            <p id="student-driver-desc" class="dash-card-desc" style="margin-bottom:0.75rem;"></p>
+
+            <div class="btn-row">
+              <a
+                id="student-call-driver-link"
+                href="tel:+919876543210"
+                class="btn btn-primary btn-sm"
+              >
+                Call Driver (Demo)
+              </a>
+              <button type="button" id="btn-open-driver-info" class="btn btn-secondary btn-sm">
+                View Driver Profile
+              </button>
+            </div>
+          </section>
+
+          <!-- 4. LIVE BUS TRACKING MAP SECTION -->
+          <section id="card-bus-tracking" class="dash-card" style="margin-bottom:1.35rem;" aria-labelledby="student-live-map-heading">
+            <div class="dash-section-header">
+              <div>
+                <h2 id="student-live-map-heading" class="dash-section-title">Live Bus Tracking</h2>
+                <p id="student-tracking-desc" class="dash-section-subtitle">
+                  Real-time map marker updates without reloading the page.
+                </p>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <span id="student-tracking-value" class="status-pill is-amber">Idle</span>
+                <span id="student-map-source-badge" class="demo-tag">Waiting for GPS</span>
+              </div>
+            </div>
+
+            <div id="student-map-alert" class="form-alert" role="alert" aria-live="polite"></div>
+
+            <div class="info-bar-grid" style="margin-bottom:0.9rem;">
+              <div class="info-stat-box">
+                <div class="info-stat-label">Bus Number</div>
+                <div id="student-map-bus-no" class="info-stat-value">BUS-101</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Driver's Name</div>
+                <div id="student-map-driver-name" class="info-stat-value">Rajesh Kumar</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Current Location</div>
+                <div id="student-map-location-text" class="info-stat-value">--</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Last Updated</div>
+                <div id="student-map-updated-at" class="info-stat-value">--</div>
+              </div>
+              <div class="info-stat-box">
+                <div class="info-stat-label">Estimated Arrival</div>
+                <div id="student-map-eta" class="info-stat-value">ETA unavailable</div>
+              </div>
+            </div>
+
+            <div id="student-live-map" class="live-map-container" aria-label="Student live bus tracking map"></div>
+
+            <div class="panel-section" style="margin-top:0.95rem;margin-bottom:0.85rem;">
+              <h3 class="panel-section-title">Assigned Route &amp; Pickup Stops</h3>
+              <ul id="student-map-stops-list" class="route-stops-list" style="margin-bottom:0;"></ul>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="btn-open-tracking" class="btn btn-secondary btn-sm">
+                View Route Stops &amp; GPS Telemetry
+              </button>
+            </div>
+          </section>
+
+          <!-- 5. OTHER SECTIONS -->
+          <section aria-labelledby="student-more-heading">
+            <div class="dash-section-header">
+              <h2 id="student-more-heading" class="dash-section-title">Transit Services &amp; Updates</h2>
+              <span class="demo-tag">Phase 1 Demo</span>
+            </div>
+
+            <div class="cards-grid">
+
+              <!-- Fee Status -->
+              <article id="card-fee-status" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="5" width="20" height="14" rx="2" />
+                      <path d="M2 10h20" />
+                    </svg>
+                  </span>
+                  <span id="student-fee-badge" class="status-pill is-amber">Demo Record</span>
+                </div>
+                <h3 class="dash-card-title">Fee Status</h3>
+                <p id="student-fee-value" class="dash-card-value">Balance: --</p>
+                <p id="student-fee-desc" class="dash-card-desc">
+                  Loading demo fee breakdown...
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-fees" class="btn btn-secondary btn-sm btn-full">
+                    View Fees &amp; QR Details
+                  </button>
+                </div>
+              </article>
+
+              <!-- Notifications -->
+              <article id="card-notifications" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                    </svg>
+                  </span>
+                  <span class="demo-tag">Announcements</span>
+                </div>
+                <h3 class="dash-card-title">Notifications</h3>
+                <p id="student-notif-value" class="dash-card-value">0 Announcements</p>
+                <p id="student-notif-desc" class="dash-card-desc">
+                  View announcements sent by the Transport Authority.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-notifications" class="btn btn-secondary btn-sm btn-full">
+                    Open Notifications
+                  </button>
+                </div>
+              </article>
+
+              <!-- Bus Change Information -->
+              <article id="card-bus-change" class="dash-card">
+                <div class="dash-card-top">
+                  <span class="dash-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 3h5v5" />
+                      <path d="M8 21H3v-5" />
+                      <path d="M21 3l-7 7" />
+                      <path d="M3 21l7-7" />
+                    </svg>
+                  </span>
+                  <span id="student-bus-change-badge" class="demo-tag">No Changes</span>
+                </div>
+                <h3 class="dash-card-title">Bus Change Information</h3>
+                <p id="student-bus-change-value" class="dash-card-value">Regular Bus Assigned</p>
+                <p id="student-bus-change-desc" class="dash-card-desc">
+                  No emergency reallocation or bus change active.
+                </p>
+                <div class="dash-card-footer">
+                  <button type="button" id="btn-open-bus-change" class="btn btn-secondary btn-sm btn-full">
+                    View Bus Change Info
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          Smart Bus &mdash; Student Dashboard (Phase 1 Demo)
+        </footer>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+      <button type="button" class="mobile-bottom-btn is-active" data-section="overview" data-card-target="student-overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-section="bus-tracking" data-card-target="card-bus-tracking">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>Track</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-section="fee-status" data-card-target="card-fee-status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span>Fees</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-section="notifications" data-card-target="card-notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>
+        <span>Alerts</span>
+      </button>
+      <button type="button" class="mobile-bottom-btn" data-open-menu="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
+    </nav>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-sync.js"></script>
+    <script src="js/demo-store.js"></script>
+    <script src="js/live-tracking.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/student-dashboard.js"></script>
+  </body>
+</html>
